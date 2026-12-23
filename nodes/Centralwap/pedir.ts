@@ -1,7 +1,7 @@
 import type { IDataObject, IExecuteFunctions, IHookFunctions, IHttpRequestMethods, ILoadOptionsFunctions, JsonObject } from 'n8n-workflow';
 import { NodeApiError } from 'n8n-workflow';
 
-/** Un pedido a la API de Centralwap. Si falla, el error va en las palabras que manda la API. */
+/** Sends a request to the Centralwap API. On failure, the error shows the message returned by the API. */
 export async function pedir(
 	ctx: IExecuteFunctions | IHookFunctions | ILoadOptionsFunctions,
 	metodo: IHttpRequestMethods,

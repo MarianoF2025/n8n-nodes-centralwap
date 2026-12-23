@@ -22,7 +22,7 @@ const campo = (c: Campo): INodeProperties => ({
 				: { type: 'string', ...(c.tipo === 'largo' ? { typeOptions: { rows: 4 } } : {}) }),
 });
 
-// De cada acción: primero lo obligatorio, y lo demás se suma si hace falta.
+// For each action: required fields first; the rest are optional and added on demand.
 const deLaAccion = (a: Accion): INodeProperties[] => {
 	const displayOptions = { show: { operation: [a.clave] } };
 	const demas = a.campos.filter((c) => !c.obligatorio);
@@ -92,7 +92,7 @@ export class Centralwap implements INodeType {
 					else datos[c.clave] = c.tipo === 'fecha' ? String(v).slice(0, 10) : (v as string);
 				}
 				if (a.lista) datos.limite = this.getNodeParameter('limite', i) as number;
-				// Si n8n repite la misma ejecución, el mensaje no se manda dos veces.
+				// If n8n retries the same execution, the message is not sent twice.
 				if (a.clave === 'mandar_mensaje') datos.id_cliente = `n8n:${this.getExecutionId()}:${this.getNode().id}:${i}`;
 				const r = await pedir(this, a.metodo as IHttpRequestMethods, ruta, datos, i);
 				for (const json of (Array.isArray(r) ? r : [r]) as IDataObject[]) salida.push({ json, pairedItem: { item: i } });
