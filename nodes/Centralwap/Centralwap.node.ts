@@ -45,7 +45,7 @@ export class Centralwap implements INodeType {
 		icon: { light: 'file:../../icons/centralwap.svg', dark: 'file:../../icons/centralwap.dark.svg' },
 		group: ['transform'],
 		version: 1,
-		subtitle: '={{$parameter["operation"]}}',
+		subtitle: `={{ (${JSON.stringify(Object.fromEntries(ACCIONES.map((a) => [a.clave, a.nombre])))})[$parameter["operation"]] }}`,
 		description: D.textos.acciones,
 		defaults: { name: 'Centralwap' },
 		usableAsTool: true,

@@ -21,7 +21,7 @@ export class CentralwapTrigger implements INodeType {
 		icon: { light: 'file:../../icons/centralwap.svg', dark: 'file:../../icons/centralwap.dark.svg' },
 		group: ['trigger'],
 		version: 1,
-		subtitle: '={{$parameter["eventos"].join(", ")}}',
+		subtitle: `={{ $parameter["eventos"].map((e) => (${JSON.stringify(Object.fromEntries(EVENTOS.map((e) => [e.evento, e.nombre])))})[e]).join(", ") }}`,
 		description: D.textos.aviso,
 		defaults: { name: 'Centralwap Trigger' },
 		inputs: [],
