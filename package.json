@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-centralwap",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Centralwap for n8n: triggers for conversations, customers, tickets, sales and tasks, and actions to send messages and create customers, tickets and tasks",
   "license": "MIT",
   "homepage": "https://centralwap.com",
@@ -27,7 +27,8 @@
     "prepublishOnly": "n8n-node prerelease"
   },
   "files": [
-    "dist"
+    "dist",
+    "!dist/**/*.tsbuildinfo"
   ],
   "n8n": {
     "n8nNodesApiVersion": 1,
