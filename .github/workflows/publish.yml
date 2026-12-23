@@ -1,0 +1,22 @@
+# Publishes to npm with provenance when a version tag (e.g. 1.0.0) is pushed.
+# Uses npm trusted publishing (OIDC): there is no token stored in this repository.
+name: Publish
+
+on:
+  push:
+    tags: ['*.*.*']
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+          cache: npm
+      - run: npm ci
+      - run: npm run release

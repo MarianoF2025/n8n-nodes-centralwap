@@ -1,0 +1,56 @@
+{
+  "name": "n8n-nodes-centralwap",
+  "version": "0.1.0",
+  "description": "Centralwap for n8n: triggers for conversations, customers, tickets, sales and tasks, and actions to send messages and create customers, tickets and tasks",
+  "license": "MIT",
+  "homepage": "https://centralwap.com",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "centralwap",
+    "customer-support",
+    "helpdesk",
+    "whatsapp"
+  ],
+  "author": {
+    "name": "Centralwap",
+    "email": "info@emeautomations.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MarianoF2025/n8n-nodes-centralwap.git"
+  },
+  "scripts": {
+    "build": "n8n-node build",
+    "lint": "n8n-node lint",
+    "release": "n8n-node release",
+    "prepublishOnly": "n8n-node prerelease"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/CentralwapApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Centralwap/Centralwap.node.js",
+      "dist/nodes/CentralwapTrigger/CentralwapTrigger.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "^1.7.3",
+    "eslint": "9.32.0",
+    "prettier": "3.6.2",
+    "release-it": "^21.1.0",
+    "typescript": "5.9.2"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "bugs": {
+    "url": "https://github.com/MarianoF2025/n8n-nodes-centralwap/issues"
+  }
+}
