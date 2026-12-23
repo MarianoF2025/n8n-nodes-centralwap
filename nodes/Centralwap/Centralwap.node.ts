@@ -58,7 +58,7 @@ export class Centralwap implements INodeType {
 				name: 'operation',
 				type: 'options',
 				noDataExpression: true,
-				options: ACCIONES.map((a) => ({ name: a.nombre, value: a.clave, description: a.que, action: a.nombre })),
+				options: ACCIONES.map((a) => ({ name: a.nombre, value: a.clave, description: a.que, action: a.nombre.charAt(0) + a.nombre.slice(1).toLowerCase() })),
 				default: 'mandar_mensaje',
 			},
 			...ACCIONES.flatMap(deLaAccion),

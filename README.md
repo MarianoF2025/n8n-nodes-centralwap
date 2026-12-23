@@ -4,7 +4,7 @@ This is an n8n community node for [Centralwap](https://centralwap.com), a custom
 
 [n8n](https://n8n.io/) is a workflow automation platform.
 
-[Installation](#installation) · [Credentials](#credentials) · [Operations](#operations) · [Compatibility](#compatibility)
+[Installation](#installation) · [Credentials](#credentials) · [Operations](#operations) · [Usage](#usage) · [Compatibility](#compatibility)
 
 ## Installation
 
@@ -43,6 +43,21 @@ The node registers itself in Centralwap when you activate the workflow and remov
 - **Create Task**
 - **Find Customer:** by name, email or phone.
 - **Find Conversation:** the conversations of a customer, most recent first.
+
+## Usage
+
+**Open a ticket when Cami hands a conversation off to your team**
+
+1. Add **Centralwap Trigger** and choose *Conversation Handed Off*.
+2. Add **Centralwap**, choose *Create Ticket*, write a title, and map **Details** to the handoff summary, **Conversation ID** to the conversation and **Customer ID** to the customer in the event.
+3. Activate the workflow.
+
+**Add the leads of a form to Centralwap**
+
+1. Start with the node of your form.
+2. Add **Centralwap** and choose *Create or Update Customer*. If a customer with that email or phone already exists, it is updated.
+
+To send a message, use *Find Customer*, then *Find Conversation*, and pass the **Conversation ID** to *Send Message*.
 
 ## Compatibility
 
